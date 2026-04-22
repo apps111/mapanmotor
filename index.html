@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bengkel TEFA TSM - SMK N 8 Purworejo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0a0e27;
+      --surface-color: #1a1f3a;
+      --text-color: #f1f5f9;
+      --primary-color: #ff9f43;
+      --secondary-color: #00d4ff;
+    }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-color); color: var(--text-color); }
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
+      50% { box-shadow: 0 0 40px rgba(245,158,11,0.6); }
+    }
+    @keyframes revealRight {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+    .anim-slide { animation: slideUp 0.7s ease-out both; }
+    .anim-slide-d1 { animation: slideUp 0.7s ease-out 0.1s both; }
+    .anim-slide-d2 { animation: slideUp 0.7s ease-out 0.2s both; }
+    .anim-slide-d3 { animation: slideUp 0.7s ease-out 0.3s both; }
+    .anim-slide-d4 { animation: slideUp 0.7s ease-out 0.4s both; }
+    .anim-slide-d5 { animation: slideUp 0.7s ease-out 0.5s both; }
+    .anim-slide-d6 { animation: slideUp 0.7s ease-out 0.6s both; }
+    .anim-reveal { animation: revealRight 0.6s ease-out both; }
+    .anim-reveal-d1 { animation: revealRight 0.6s ease-out 0.15s both; }
+    .anim-reveal-d2 { animation: revealRight 0.6s ease-out 0.3s both; }
+    .anim-reveal-d3 { animation: revealRight 0.6s ease-out 0.45s both; }
+    .anim-reveal-d4 { animation: revealRight 0.6s ease-out 0.6s both; }
+    .anim-reveal-d5 { animation: revealRight 0.6s ease-out 0.75s both; }
+    .pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+
+    .brand-pulse {
+      animation: brandPulse 2s ease-in-out infinite;
+      text-shadow: 0 0 20px rgba(255,159,67,0.5), 0 0 40px rgba(255,159,67,0.3);
+    }
+
+    @keyframes brandPulse {
+      0%, 100% { 
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255,159,67,0.6));
+      }
+      50% { 
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 30px rgba(255,159,67,0.9));
+      }
+    }
+
+    .btn-wow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-wow::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .btn-bounce {
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .gear-spin { animation: spin 8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stripe-bg {
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(245,158,11,0.05) 10px,
+        rgba(245,158,11,0.05) 20px
+      );
+    }
+
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(245,158,11,0.15);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- HERO SECTION -->
+   <section class="relative w-full overflow-hidden stripe-bg" style="background: var(--bg-color);"><!-- Decorative gears -->
+    <div class="absolute top-6 right-8 opacity-10 gear-spin">
+     <svg width="80" height="80" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+     </svg>
+    </div>
+    <div class="absolute bottom-10 left-6 opacity-5 gear-spin" style="animation-direction:reverse;">
+     <svg width="120" height="120" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+     </svg>
+    </div>
+    <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 text-center relative z-10"><!-- Brand Name -->
+     <div class="anim-slide brand-pulse inline-block mb-6">
+      <p class="text-3xl md:text-5xl font-display font-black tracking-widest" style="color: var(--primary-color); letter-spacing: 0.15em;">MAPAN MOTOR</p>
+      <p class="text-xs uppercase tracking-widest opacity-60 mt-1">Bengkel TEFA Teknik Sepeda Motor</p>
+     </div><!-- Badge -->
+     <div class="anim-slide-d1 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6" style="background: var(--secondary-color); color: #fff;"><span>🛠️</span> Bengkel TEFA Teknik Sepeda Motor
+     </div><!-- School Name -->
+     <p class="anim-slide-d1 text-sm md:text-base font-semibold tracking-wider uppercase opacity-70 mb-4">SMK Negeri 8 Purworejo</p><!-- Motorcycle Icon -->
+     <div class="anim-float my-6 text-6xl md:text-8xl">
+      🏍️
+     </div><!-- Main Headline -->
+     <h1 id="hero-headline" class="anim-slide-d2 font-display text-4xl md:text-6xl lg:text-7xl leading-tight mb-4" style="color: var(--primary-color);">Motor Anda Kurang Bertenaga? Boros BBM?</h1>
+     <p class="anim-slide-d3 text-lg md:text-xl font-medium opacity-80 mb-2">👉 Saatnya servis di tempat yang <strong style="color: var(--primary-color);">TERPERCAYA</strong> &amp; <strong style="color: var(--primary-color);">TERLATIH!</strong></p><!-- Sub headline -->
+     <div class="anim-slide-d4 mt-8 space-y-2">
+      <p class="text-base md:text-lg opacity-90">Servis Motor Berkualitas dengan Teknologi Terkini</p>
+      <p class="text-sm md:text-base opacity-70">Dikerjakan oleh Siswa Kompeten &amp; Dibimbing Mekanik Profesional</p>
+     </div><!-- Quick benefits -->
+     <div class="anim-slide-d5 flex flex-wrap justify-center gap-4 mt-8"><span class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: var(--primary-color);">✅ Harga Terjangkau</span> <span class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: var(--primary-color);">✅ Pelayanan Cepat &amp; Tepat</span> <span class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: var(--primary-color);">✅ Hasil Maksimal</span>
+     </div><!-- CTA Button -->
+     <div class="anim-slide-d6 mt-10"><a href="https://wa.me/6282243588771
+" target="_blank" rel="noopener noreferrer" class="btn-wow btn-bounce inline-flex items-center gap-3 px-8 py-4 rounded-xl text-lg font-bold transition-all hover:scale-110 hover:shadow-2xl relative z-10" style="background: var(--primary-color); color: var(--bg-color); box-shadow: 0 0 30px rgba(255,159,67,0.5);"> <span>📞</span> Hubungi Sekarang! </a>
+     </div>
+    </div>
+   </section><!-- LAYANAN SECTION -->
+   <section class="w-full py-16 md:py-20" style="background: var(--surface-color);">
+    <div class="max-w-5xl mx-auto px-6">
+     <div class="text-center mb-12"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3" style="background: rgba(59,130,246,0.2); color: var(--secondary-color);">🔧 Layanan Kami</span>
+      <h2 class="font-display text-3xl md:text-5xl" style="color: var(--primary-color);">Layanan Servis Lengkap</h2>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        ⚙️
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Servis Ringan &amp; Lengkap</h3>
+       <p class="text-sm opacity-70">Perawatan rutin hingga servis menyeluruh untuk performa optimal.</p>
+      </div>
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        🔥
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Tune Up Mesin</h3>
+       <p class="text-sm opacity-70">Setting ulang mesin agar tarikan mantap dan hemat bahan bakar.</p>
+      </div>
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        🛢️
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Ganti Oli &amp; Sparepart</h3>
+       <p class="text-sm opacity-70">Oli berkualitas dan sparepart original dengan harga bersahabat.</p>
+      </div>
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        ⚡
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Cek Kelistrikan</h3>
+       <p class="text-sm opacity-70">Diagnosa &amp; perbaikan sistem kelistrikan motor Anda.</p>
+      </div>
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        🛞
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Servis Rem &amp; Rantai</h3>
+       <p class="text-sm opacity-70">Rem pakem, rantai kencang, berkendara aman dan nyaman.</p>
+      </div>
+      <div class="service-card rounded-xl p-6 border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        🔩
+       </div>
+       <h3 class="font-bold text-lg mb-1" style="color: var(--primary-color);">Servis Suspensi</h3>
+       <p class="text-sm opacity-70">Shock breaker &amp; suspensi diperiksa dan ditangani secara teliti.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- KEUNGGULAN SECTION -->
+   <section class="w-full py-16 md:py-20 stripe-bg" style="background: var(--bg-color);">
+    <div class="max-w-5xl mx-auto px-6">
+     <div class="text-center mb-12"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3" style="background: rgba(245,158,11,0.2); color: var(--primary-color);">💡 Keunggulan</span>
+      <h2 class="font-display text-3xl md:text-5xl" style="color: var(--primary-color);">Kenapa Pilih Kami?</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+      <div class="flex items-start gap-4 p-5 rounded-xl border border-white/10" style="background: var(--surface-color);">
+       <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold" style="background: var(--secondary-color);">
+        🎓
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">Bengkel Edukasi (TEFA)</h3>
+        <p class="text-sm opacity-70">Teaching Factory resmi, siswa belajar langsung dari praktik nyata.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4 p-5 rounded-xl border border-white/10" style="background: var(--surface-color);">
+       <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold" style="background: var(--secondary-color);">
+        🏭
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">Standar Industri</h3>
+        <p class="text-sm opacity-70">Peralatan modern sesuai standar industri otomotif profesional.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4 p-5 rounded-xl border border-white/10" style="background: var(--surface-color);">
+       <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold" style="background: var(--secondary-color);">
+        🔍
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">Quality Control</h3>
+        <p class="text-sm opacity-70">Dikerjakan teliti dengan pengecekan kualitas di setiap tahap.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4 p-5 rounded-xl border border-white/10" style="background: var(--surface-color);">
+       <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold" style="background: var(--secondary-color);">
+        💰
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">Harga Pelajar</h3>
+        <p class="text-sm opacity-70">Kualitas profesional dengan harga yang sangat terjangkau.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROMO SECTION --> <!-- PROMO SECTION -->
+   <section class="w-full py-16 md:py-20" style="background: linear-gradient(135deg, #ff9f43 0%, #ff6b6b 50%, #ee5a6f 100%);">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+     <div class="text-5xl mb-4">
+      🎁
+     </div>
+     <h2 class="font-display text-3xl md:text-5xl text-white mb-4">PROMO SPESIAL!</h2>
+     <p id="promo-text" class="text-lg md:text-xl text-white mb-6 max-w-2xl mx-auto font-semibold">Servis di sini = Ikut mendukung pendidikan siswa SMK 👍<br>
+       Dapatkan <strong class="text-yellow-100">BONUS pengecekan GRATIS</strong> untuk setiap servis!</p>
+     <div class="inline-block px-8 py-4 rounded-2xl border-2 border-dashed border-white/40" style="background: rgba(0,0,0,0.15);">
+      <p class="text-white text-sm uppercase tracking-widest mb-1 font-bold">Bonus Eksklusif</p>
+      <p class="text-white font-bold text-2xl md:text-3xl font-display">PENGECEKAN GRATIS 🔍</p>
+     </div>
+    </div>
+   </section><!-- CTA & KONTAK SECTION -->
+   <section class="w-full py-16 md:py-20" style="background: var(--surface-color);">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-5xl mb-3" style="color: var(--primary-color);">🚀 JANGAN TUNGGU RUSAK!</h2>
+      <p class="text-lg opacity-80">Servis rutin = Motor awet, hemat biaya, dan aman di jalan</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"><!-- Lokasi -->
+      <div class="text-center p-6 rounded-xl border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        📍
+       </div>
+       <h3 class="font-bold mb-2" style="color: var(--primary-color);">Lokasi</h3>
+       <p class="text-sm opacity-80">Bengkel TEFA TSM</p>
+       <p class="text-sm opacity-80">SMK N 8 Purworejo</p>
+      </div><!-- Kontak -->
+      <div class="text-center p-6 rounded-xl border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        📞
+       </div>
+       <h3 class="font-bold mb-2" style="color: var(--primary-color);">Hubungi Kami</h3>
+       <p id="contact-1" class="text-sm opacity-80 mb-1">Romanta, S.Pd.T</p><a id="link-contact-1" href="tel:082243588771" class="text-sm font-semibold block mb-2" style="color: var(--secondary-color);">0822 4358 8771</a>
+       <p id="contact-2" class="text-sm opacity-80 mb-1">Nur Hamid, S.Pd</p><a id="link-contact-2" href="tel:085643648861" class="text-sm font-semibold block" style="color: var(--secondary-color);">0856 4364 8861</a>
+      </div><!-- Jam Buka -->
+      <div class="text-center p-6 rounded-xl border border-white/10" style="background: var(--bg-color);">
+       <div class="text-3xl mb-3">
+        🕒
+       </div>
+       <h3 class="font-bold mb-2" style="color: var(--primary-color);">Jam Buka</h3>
+       <p id="jam-buka" class="text-sm opacity-80">Senin – Jumat</p>
+       <p class="text-lg font-bold" style="color: var(--primary-color);">08.00 – 15.00 WIB</p>
+      </div>
+     </div><!-- Final CTA -->
+     <div class="text-center">
+      <p class="text-xl md:text-2xl font-bold mb-6 italic opacity-90">💬 "Motor Sehat, Perjalanan Nyaman!"</p><a href="https://wa.me/6282243588771
+" target="_blank" rel="noopener noreferrer" class="btn-wow btn-bounce inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-xl font-bold transition-all hover:scale-110 hover:shadow-2xl relative z-10" style="background: #25d366; color: #fff; box-shadow: 0 0 30px rgba(37,211,102,0.5);"> <span class="text-2xl">💬</span> Chat WhatsApp Sekarang! </a>
+      <p class="mt-4 text-sm opacity-50">👉 Ayo servis sekarang juga!</p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full py-6 text-center text-xs opacity-40" style="background: var(--bg-color);">
+    <p>© 2026 Bengkel TEFA TSM — SMK Negeri 8 Purworejo | Mapan Motor</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#0a0e27',
+      surface_color: '#1a1f3a',
+      text_color: '#f1f5f9',
+      primary_color: '#ff9f43',
+      secondary_color: '#00d4ff',
+      font_family: 'Plus Jakarta Sans',
+      font_size: 16,
+      headline_text: 'Motor Anda Kurang Bertenaga? Boros BBM?',
+      promo_text: 'Servis di sini = Ikut mendukung pendidikan siswa SMK 👍\nDapatkan BONUS pengecekan GRATIS untuk setiap servis!',
+      contact_1: 'Romanta, S.Pd.T (0822 4358 8771)',
+      contact_2: 'Nur Hamid, S.Pd (0856 4364 8861)',
+      jam_buka: 'Senin – Jumat | 08.00 – 15.00 WIB',
+      whatsapp_1: '6208224358877',
+      whatsapp_2: '6285643648861'
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+
+      document.documentElement.style.setProperty('--bg-color', c.background_color);
+      document.documentElement.style.setProperty('--surface-color', c.surface_color);
+      document.documentElement.style.setProperty('--text-color', c.text_color);
+      document.documentElement.style.setProperty('--primary-color', c.primary_color);
+      document.documentElement.style.setProperty('--secondary-color', c.secondary_color);
+
+      document.body.style.color = c.text_color;
+      document.body.style.fontFamily = `${c.font_family}, Plus Jakarta Sans, sans-serif`;
+
+      const baseSize = c.font_size;
+      document.querySelectorAll('.font-display').forEach(el => {
+        if (el.tagName === 'H1') el.style.fontSize = `${baseSize * 3}px`;
+        else if (el.tagName === 'H2') el.style.fontSize = `${baseSize * 2.5}px`;
+      });
+
+      const headline = document.getElementById('hero-headline');
+      if (headline) headline.textContent = c.headline_text;
+
+      const promo = document.getElementById('promo-text');
+      if (promo) {
+        const lines = c.promo_text.split('\n');
+        promo.innerHTML = lines.map((l, i) => {
+          if (i === lines.length - 1) return l.replace(/(BONUS[^!]*!)/, '<strong class="text-white">$1</strong>');
+          return l;
+        }).join('<br>');
+      }
+
+      // Update all recolorable elements
+      document.querySelectorAll('[style*="color: var(--primary-color)"]').forEach(el => {
+        el.style.color = c.primary_color;
+      });
+      document.querySelectorAll('[style*="background: var(--primary-color)"]').forEach(el => {
+        el.style.background = c.primary_color;
+      });
+      document.querySelectorAll('[style*="background: var(--secondary-color)"]').forEach(el => {
+        el.style.background = c.secondary_color;
+      });
+      document.querySelectorAll('[style*="color: var(--secondary-color)"]').forEach(el => {
+        el.style.color = c.secondary_color;
+      });
+      document.querySelectorAll('[style*="background: var(--bg-color)"]').forEach(el => {
+        el.style.background = c.background_color;
+      });
+      document.querySelectorAll('[style*="background: var(--surface-color)"]').forEach(el => {
+        el.style.background = c.surface_color;
+      });
+
+      // Update WhatsApp links
+      const wa1Link = document.getElementById('link-contact-1');
+      const wa2Link = document.getElementById('link-contact-2');
+      const mainWALink = document.getElementById('whatsapp-link');
+      if (wa1Link) wa1Link.href = `https://wa.me/${c.whatsapp_1}`;
+      if (wa2Link) wa2Link.href = `https://wa.me/${c.whatsapp_2}`;
+      if (mainWALink) mainWALink.href = `https://wa.me/${c.whatsapp_1}`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => {
+          const c = { ...defaultConfig, ...config };
+          const makeColor = (key) => ({
+            get: () => c[key] || defaultConfig[key],
+            set: (v) => { c[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+          });
+          return {
+            recolorables: [
+              makeColor('background_color'),
+              makeColor('surface_color'),
+              makeColor('text_color'),
+              makeColor('primary_color'),
+              makeColor('secondary_color')
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => c.font_family || defaultConfig.font_family,
+              set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+              get: () => c.font_size || defaultConfig.font_size,
+              set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const c = { ...defaultConfig, ...config };
+          return new Map([
+            ['headline_text', c.headline_text],
+            ['promo_text', c.promo_text],
+            ['contact_1', c.contact_1],
+            ['contact_2', c.contact_2],
+            ['jam_buka', c.jam_buka],
+            ['whatsapp_1', c.whatsapp_1],
+            ['whatsapp_2', c.whatsapp_2]
+          ]);
+        }
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f04078b1284fcff',t:'MTc3Njg1NDYyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
